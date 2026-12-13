@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131b">
+<title>TikTok Username Finder</title>
+<style>
+:root{color-scheme:dark;--bg:#0c0f16;--panel:#151a25;--panel2:#1c2331;--line:#2a3344;--text:#f4f6fb;--muted:#9aa6b8;--cyan:#55d6e8;--pink:#ff5b91;--green:#6ee7ad}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 85% 0%,#1c3040 0,transparent 42%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+main{width:min(100%,620px);margin:auto;padding:24px 16px calc(32px + env(safe-area-inset-bottom))}
+header{padding:12px 2px 20px}.kicker{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.5px}h1{font-size:27px;margin:8px 0 6px;letter-spacing:-.5px}.sub{color:var(--muted);font-size:13px;line-height:1.7}
+.panel{background:linear-gradient(145deg,#191f2c,#121722);border:1px solid var(--line);border-radius:20px;padding:16px;margin:13px 0;box-shadow:0 12px 32px #0003}.section-title{font-size:14px;font-weight:800;margin:0 0 13px}
+.segment{display:grid;grid-template-columns:1fr 1fr;gap:8px}.segment.four{grid-template-columns:repeat(4,1fr)}.segment button,.btn{border:1px solid var(--line);border-radius:13px;padding:13px 12px;background:var(--panel2);color:var(--text);font-weight:750;font-size:14px}.segment.four button{padding:11px 4px;font-size:13px}.segment button.active{border-color:var(--cyan);background:#16323d;color:#b9f7ff}
+label{display:block;color:var(--muted);font-size:12px;margin:14px 0 7px}input[type=number],input[type=search],input[type=text]{width:100%;border:1px solid var(--line);background:#0e131d;color:var(--text);border-radius:12px;padding:13px;font-size:16px;outline:none}input.ltr{direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1px}input:focus{border-color:var(--cyan)}
+.hint{font-size:11px;line-height:1.8;color:var(--muted);margin:7px 2px 0}.options{display:flex;gap:8px;flex-wrap:wrap}.chip{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#111722;border-radius:999px;padding:9px 12px;color:var(--text);font-size:13px;margin:0}input[type=checkbox]{accent-color:var(--cyan);width:16px;height:16px}
+.primary{width:100%;margin-top:16px;border:0;border-radius:14px;padding:15px;background:linear-gradient(100deg,#4bd4e5,#67a9f7);color:#07121a;font-weight:900;font-size:16px}.toolbar{display:flex;gap:8px;margin:12px 0}.toolbar .btn{flex:1;font-size:12px;padding:11px 6px}.btn:active,.primary:active{transform:scale(.985)}.searchwrap{margin:10px 0}.stats{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;margin:13px 2px;gap:8px}.results{display:grid;gap:8px}
+.item{display:flex;align-items:center;gap:10px;background:#151b27;border:1px solid var(--line);border-radius:14px;padding:12px}.username{direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px;font-weight:800;flex:1}.smallbtn{border:1px solid var(--line);background:#202a39;color:var(--text);border-radius:9px;padding:8px 10px;font-size:12px}.empty{text-align:center;color:var(--muted);padding:30px 12px;font-size:13px;line-height:1.8}.note{font-size:11px;line-height:1.8;color:var(--muted);margin:14px 3px 0}footer{text-align:center;color:#667386;font-size:11px;padding:18px 0;line-height:1.8}.credit{margin-top:6px;font-size:11px;color:#55657a;letter-spacing:.5px;direction:ltr}
+</style>
+</head>
+<body>
+<main>
+<header><div class="kicker">USERNAME TOOL / MOBILE</div><h1>TikTok Username Finder</h1><div class="sub">ولّد يوزرات ثلاثية ورباعية، وحدد حروف أو أرقام معينة تدخل فيها، وانسخها أو افتحها للتحقق.</div></header>
+<section class="panel">
+<h2 class="section-title">طول اليوزر</h2><div class="segment"><button id="three" class="active" type="button" aria-pressed="true">ثلاثي · 3</button><button id="four" type="button" aria-pressed="false">رباعي · 4</button></div>
+<label for="amount">عدد الاقتراحات</label><input id="amount" type="number" min="1" max="1000" value="100" inputmode="numeric">
+<label>أنواع الرموز</label><div class="options"><label class="chip"><input id="letters" type="checkbox" checked> حروف</label><label class="chip"><input id="digits" type="checkbox" checked> أرقام</label><label class="chip"><input id="underscore" type="checkbox"> شرطة سفلية _</label></div>
+<label for="fixed">حروف أو أرقام معينة (اختياري)</label><input id="fixed" class="ltr" type="text" placeholder="مثال: ab أو 7 أو a?7" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="4">
+<div class="segment four" style="margin-top:9px"><button id="m-contains" class="active" type="button" aria-pressed="true">يحتوي</button><button id="m-starts" type="button" aria-pressed="false">يبدأ بـ</button><button id="m-ends" type="button" aria-pressed="false">ينتهي بـ</button><button id="m-pattern" type="button" aria-pressed="false">نمط</button></div><div class="hint" id="modeHint"></div>
+<button class="primary" id="generate" type="button">✦ توليد اليوزرات</button>
+</section>
+<section class="panel"><h2 class="section-title">النتائج</h2><div class="searchwrap"><input id="search" type="search" placeholder="ابحث داخل النتائج..." autocomplete="off"></div><div class="toolbar"><button class="btn" id="copyAll" type="button">نسخ الكل</button><button class="btn" id="save" type="button">حفظ TXT</button><button class="btn" id="clear" type="button">مسح</button></div><div class="stats"><span id="count">0 يوزر</span><span>الحالة: غير مفحوص</span></div><div id="results" class="results"><div class="empty">ما فيه نتائج للحين.<br>اضغط «توليد اليوزرات» للبدء.</div></div><p class="note">تنبيه: الأداة تولّد أسماء مقترحة فقط ولا تدّعي أن اليوزر متاح. اضغط «فحص» بجانب أي يوزر لفتح صفحته في تيك توك والتحقق منه هناك.</p></section>
+<footer>أداة محلية — لا تحتاج تسجيل دخول ولا ترسل بياناتك لأي جهة.<div class="credit">Design by abo s3d</div></footer>
+</main>
+<script>
+(() => {
+  let length = 3;
+  let mode = 'contains';
+  let usernames = [];
+  const $ = id => document.getElementById(id);
+  const alphabet = 'abcdefghijklmnopqrstuvwxyz';
+  const digits = '0123456789';
+  const pick = s => s[Math.floor(Math.random() * s.length)];
+  function setLength(n){length=n;$('three').classList.toggle('active',n===3);$('four').classList.toggle('active',n===4);$('three').setAttribute('aria-pressed',String(n===3));$('four').setAttribute('aria-pressed',String(n===4));updateHint();}
+  $('three').addEventListener('click',()=>setLength(3));$('four').addEventListener('click',()=>setLength(4));
+  const modes={contains:'m-contains',starts:'m-starts',ends:'m-ends',pattern:'m-pattern'};
+  function setMode(m){mode=m;for(const k in modes){$(modes[k]).classList.toggle('active',k===m);$(modes[k]).setAttribute('aria-pressed',String(k===m));}updateHint();}
+  for(const k in modes)$(modes[k]).addEventListener('click',()=>setMode(k));
+  function updateHint(){const ex=length===3?'a?7':'a??7';const t={contains:'اليوزر يحتوي الحروف/الأرقام اللي كتبتها في أي مكان.',starts:'اليوزر يبدأ بما كتبته.',ends:'اليوزر ينتهي بما كتبته.',pattern:`اكتب ${length} خانات بالضبط، وحط ؟ أو ? مكان أي خانة مفتوحة. مثال: ${ex}`};$('modeHint').textContent=t[mode];}
+  updateHint();
+  function makePool(){let p='';if($('letters').checked)p+=alphabet;if($('digits').checked)p+=digits;if($('underscore').checked)p+='_';return p;}
+  function generate(){
+    const pool=makePool();let n=Number.parseInt($('amount').value,10);
+    if(!Number.isFinite(n)||n<1||n>1000){alert('أدخل عددًا بين 1 و1000.');return;}
+    const fixed=$('fixed').value.trim().toLowerCase().replace(/؟/g,'?');
+    if(fixed&&!/^[a-z0-9_?]+$/.test(fixed)){alert('اكتب حروفًا إنجليزية أو أرقامًا أو _ فقط (وعلامة ? في وضع «نمط»).');return;}
+    if(fixed.includes('?')&&mode!=='pattern'){alert('علامة ? تشتغل في وضع «نمط» فقط.');return;}
+    if(fixed.length>length){alert(`النص أطول من طول اليوزر (${length}).`);return;}
+    if(fixed&&mode==='pattern'&&fixed.length!==length){alert(`النمط لازم يكون ${length} خانات بالضبط. استخدم ? للخانة المفتوحة.`);return;}
+    const freeSlots=!fixed?length:(mode==='pattern'?[...fixed].filter(c=>c==='?').length:length-fixed.length);
+    if(freeSlots>0&&!pool){alert('اختر نوعًا واحدًا على الأقل من الرموز.');return;}
+    const rnd=k=>{let s='';for(let i=0;i<k;i++)s+=pick(pool);return s;};
+    let make;if(!fixed)make=()=>rnd(length);else if(mode==='pattern')make=()=>[...fixed].map(c=>c==='?'?pick(pool):c).join('');else if(mode==='starts')make=()=>fixed+rnd(freeSlots);else if(mode==='ends')make=()=>rnd(freeSlots)+fixed;else make=()=>{const p=Math.floor(Math.random()*(freeSlots+1));return rnd(p)+fixed+rnd(freeSlots-p);};
+    const combos=Math.pow(pool.length||1,freeSlots)*(fixed&&mode==='contains'?freeSlots+1:1);const target=Math.min(n,combos);const seen=new Set(usernames);let attempts=0,added=0;
+    while(added<target&&attempts<target*40+500){const name=make();if(!seen.has(name)){seen.add(name);usernames.push(name);added++;}attempts++;}
+    render();if(added<n)toast(added?`تم توليد ${added} فقط (الأنماط المتاحة أقل)`:'ما فيه أسماء جديدة بهذا الشرط');
+  }
+  function filtered(){const q=$('search').value.trim().toLowerCase();return usernames.filter(u=>u.includes(q));}
+  function render(){const list=filtered();$('count').textContent=`${list.length} من ${usernames.length} يوزر`;const host=$('results');host.replaceChildren();if(!list.length){const empty=document.createElement('div');empty.className='empty';empty.textContent=usernames.length?'ما فيه نتائج تطابق البحث.':'ما فيه نتائج للحين.';host.append(empty);return;}list.forEach(name=>{const row=document.createElement('div');row.className='item';const user=document.createElement('div');user.className='username';user.textContent='@'+name;const copy=document.createElement('button');copy.className='smallbtn';copy.textContent='نسخ';copy.addEventListener('click',()=>copyText(name));const open=document.createElement('button');open.className='smallbtn';open.textContent='فحص';open.addEventListener('click',()=>window.open('https://www.tiktok.com/@'+encodeURIComponent(name),'_blank','noopener'));row.append(user,copy,open);host.append(row);});}
+  async function copyText(text){try{await navigator.clipboard.writeText(text);toast('تم النسخ');}catch(e){const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();document.execCommand('copy');t.remove();toast('تم النسخ');}}
+  function toast(msg){$('count').textContent=msg;setTimeout(render,1500);}
+  $('generate').addEventListener('click',generate);$('search').addEventListener('input',render);$('copyAll').addEventListener('click',()=>{const l=filtered();if(l.length)copyText(l.join('\n'));else toast('القائمة فارغة');});
+  $('save').addEventListener('click',()=>{const l=filtered();if(!l.length){toast('القائمة فارغة');return;}const blob=new Blob([l.join('\n')],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='tiktok_usernames.txt';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);});
+  $('clear').addEventListener('click',()=>{usernames=[];render();});
+})();
+</script>
+</body>
+</html>
